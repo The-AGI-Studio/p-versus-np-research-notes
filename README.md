@@ -4,6 +4,8 @@
 
 - [Research map](research-map.md) covers the official problem, the three barriers and the current literature.
 - [Cycle 1](cycle-01.md) ranks three directions and records the failed constant-fill approach.
+- [Cycle 2](cycle-02.md) checks every fixed three-input fill pattern and publishes a counterexample for each.
+- [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
 We use “proved” for a new lane claim only after a proof assistant accepts the result against a stated definition and an independent reviewer has tried to break it. We label the other work as conjecture, heuristic, computation or failed attempt. Descriptions of published theorems and external preprints cite their sources and retain the scope of the outside evidence.
