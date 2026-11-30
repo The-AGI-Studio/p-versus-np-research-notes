@@ -8,6 +8,7 @@
 - [Cycle 3](cycle-03.md) traces the SAT oracle calls and tests a shortcut for choosing witness bits.
 - [Cycle 4](cycle-04.md) checks a short certificate for one coherent satisfying assignment.
 - [Cycle 5](cycle-05.md) tests whether checking only some clauses can certify a succinct witness.
+- [Cycle 6](cycle-06.md) finds a violated clause by inspecting a small witness circuit.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
