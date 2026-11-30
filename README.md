@@ -47,10 +47,12 @@
   The census agrees on 6,877 reachable wire pairs and 3,000 output tables. Lean checks one state in the pilot.
 - [Cycle 31](cycle-31.md) checks all 442 unsafe labels against the shared inventory in Lean.
   The full circuit check uses Lean's compiler. The kernel checks that all 442 labels are absent from the supplied inventory.
-- [Cycle 34](cycle-34.md) introduces a reading guide with four results linked to fixed editions.
-  The page check rejects three changed page examples and unexpected error output from the computation.
 - [Cycle 33](cycle-33.md) measures kernel-only checks on parts of the shared inventory.
   Lean rejected missing entries in both affected groups. The full attempts reached their time or memory limits.
+- [Cycle 34](cycle-34.md) introduces a reading guide with four results linked to fixed editions.
+  The page check rejects three changed page examples and unexpected error output from the computation.
+- [Cycle 35](cycle-35.md) combines 35 checked groups for all 70 second outputs of one first-gate case.
+  Lean accepts the complete case in its kernel and rejects the missing pair in the affected group.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 - [Citation information](CITATION.cff).

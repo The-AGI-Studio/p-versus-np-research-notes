@@ -110,7 +110,7 @@ def inventory_tree(pairs, omitted_pair):
     return declarations
 
 
-def first_source(pairs, seconds, omitted_pair):
+def first_source(pairs, seconds, omitted_pair, assemble=False):
     lines = inventory_tree(pairs, omitted_pair)
     lines.append("""
 private theorem memJoin {a : Nat} {xs ys : List Nat} (h : a ∈ xs ++ ys) : a ∈ xs ∨ a ∈ ys := by
@@ -176,10 +176,6 @@ private theorem assembleState {inventory : Array Nat} {tree : PairTree} {first s
         lines.append(f"def seconds{i} : List Nat := {list(chunk)}")
         lines.append(f"theorem checked{i} : seconds{i}.all covered = true := by rfl")
 
-    joined_lists = " ++ ".join(f"seconds{i}" for i in range(len(chunks)))
-    proof = f"checked{len(chunks) - 1}"
-    for i in reversed(range(len(chunks) - 1)):
-        proof = f"allAppend checked{i} ({proof})"
     lines.append(f"""
 private theorem allAppend {{p : Nat → Bool}} {{left right : List Nat}}
     (leftOK : left.all p = true) (rightOK : right.all p = true) :
@@ -191,8 +187,15 @@ private theorem allAppend {{p : Nat → Bool}} {{left right : List Nat}}
   · exact List.all_eq_true.mp rightOK x inRight
 
 theorem legalFirst : gate 0 0 0 = {FIRST_OUTPUT} := by rfl
-
-theorem allSecondOutputs : values (prior {FIRST_OUTPUT}) = ({joined_lists}) := by rfl
+""")
+    if assemble:
+        lines.extend(assembled_first_coverage(len(chunks)))
+    else:
+        joined_lists = " ++ ".join(f"seconds{i}" for i in range(len(chunks)))
+        proof = f"checked{len(chunks) - 1}"
+        for i in reversed(range(len(chunks) - 1)):
+            proof = f"allAppend checked{i} ({proof})"
+        lines.append(f"""theorem allSecondOutputs : values (prior {FIRST_OUTPUT}) = ({joined_lists}) := by rfl
 
 theorem firstCoverage :
     (values (prior {FIRST_OUTPUT})).all (stateCovered suppliedWords kernelPairs {FIRST_OUTPUT}) = true := by
@@ -210,7 +213,53 @@ theorem firstCoverage :
     return "\n".join(lines)
 
 
-def replay_source(data, sample, plant):
+
+def assembled_first_coverage(chunk_count):
+    lines = ["""
+private theorem assembleCheckedOutputs (inventory : Array Nat) (tree : PairTree)
+    (first : Nat) (seconds : List Nat)
+    (enumerated : values (prior first) = seconds)
+    (earlier : priorCovered inventory tree first = true)
+    (added : seconds.all (newWireCovered inventory tree first) = true) :
+    (values (prior first)).all (stateCovered inventory tree first) = true := by
+  apply List.all_eq_true.mpr
+  intro second reachable
+  have recorded : second ∈ seconds := enumerated ▸ reachable
+  exact assembleState earlier (List.all_eq_true.mp added second recorded)
+"""]
+
+    def join(start, end):
+        if end - start == 1:
+            return f"seconds{start}", f"checked{start}"
+        middle = (start + end) // 2
+        left, left_proof = join(start, middle)
+        right, right_proof = join(middle, end)
+        name = f"groupSeconds{start}To{end}"
+        theorem = f"groupChecked{start}To{end}"
+        lines.append(f"def {name} : List Nat := {left} ++ {right}")
+        lines.append(f"""theorem {theorem} : {name}.all covered = true := by
+  change ({left} ++ {right}).all covered = true
+  exact @allAppend covered {left} {right} {left_proof} {right_proof}""")
+        return name, theorem
+
+    recorded, checked = join(0, chunk_count)
+    lines.append(f"""
+theorem allSecondOutputs : values (prior {FIRST_OUTPUT}) = {recorded} := by rfl
+
+theorem firstCoverage :
+    (values (prior {FIRST_OUTPUT})).all (stateCovered suppliedWords kernelPairs {FIRST_OUTPUT}) = true :=
+  assembleCheckedOutputs suppliedWords kernelPairs {FIRST_OUTPUT} {recorded}
+    allSecondOutputs earlierCovered {checked}
+
+#print axioms legalFirst
+#print axioms allSecondOutputs
+#print axioms {checked}
+#print axioms firstCoverage
+""")
+    return lines
+
+
+def replay_source(data, sample, plant, assemble=False):
     words, pairs = list(data["words"]), list(data["pairs"])
     if sample == "batch":
         pairs = pairs[:BATCH_SIZE]
@@ -230,7 +279,7 @@ def replay_source(data, sample, plant):
             raise ValueError("The required interior pair is absent from the certificate")
         print(f"First output {FIRST_OUTPUT}: {len(seconds)} second outputs, "
               f"first affected state index {missing_index}", flush=True)
-        checks = first_source(pairs, seconds, FIRST_MISSING_PAIR if plant else None)
+        checks = first_source(pairs, seconds, FIRST_MISSING_PAIR if plant else None, assemble)
     pages = ", ".join(map(str, pages_for(words)))
     return PRELUDE + f"def suppliedWords : Array Nat := #[{pages}]\n" + checks + "\nend SharedCircuitInventory\n"
 
@@ -261,8 +310,12 @@ def main():
     parser.add_argument("--plant", action="store_true", help="remove one entry used inside the sample")
     parser.add_argument("--affected-shard", action="store_true",
                         help="replay only the ordinary shard that uses the changed entry")
+    parser.add_argument("--assemble", action="store_true",
+                        help="join checked state groups through an abstract lemma")
     args = parser.parse_args()
-    checks = replay_source(read_certificate(), args.sample, args.plant)
+    if args.assemble and args.sample != "first":
+        parser.error("--assemble requires the first-output case")
+    checks = replay_source(read_certificate(), args.sample, args.plant, args.assemble)
     if args.affected_shard:
         checks = affected_shard(checks, args.sample)
     source = "\n".join((ROOT / name).read_text(encoding="utf-8")
