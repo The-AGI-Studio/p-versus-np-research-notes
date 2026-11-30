@@ -14,6 +14,7 @@
 - [Cycle 9](cycle-09.md) records the Lean check for the four-input result.
 - [Cycle 10](cycle-10.md) tests which one-row changes exceed the three-gate budget.
 - [Cycle 11](cycle-11.md) records a Lean check at the three-gate budget.
+- [Cycle 12](cycle-12.md) tests whether reading one row can rescue a fill rule.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
