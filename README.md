@@ -55,6 +55,8 @@
   Lean accepts the complete case in its kernel and rejects the missing pair in the affected group.
 - [Cycle 36](cycle-36.md) checks shared output words for recorded wire pairs.
   Lean accepts the four-pair group and rejects its missing word. The full 128-pair replay reaches its time limit.
+- [The read-once circuit threshold](notes/read-once-circuit-threshold.md) gives a test for attaining the fewest possible gates.
+  The census finds 62,440 four-input tables and 4,294,585,088 five-input tables above that threshold.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 - [Citation information](CITATION.cff).

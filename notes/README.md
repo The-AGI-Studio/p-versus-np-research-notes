@@ -8,6 +8,7 @@ This note uses a classical truth-table test to show why three two-input gates ca
 
 | Question | What to read |
 | --- | --- |
+| Which functions need more gates than a read-once formula? | [The read-once threshold for four and five variables](read-once-circuit-threshold.md) |
 | How do missing entries affect circuit size? | [The constant-fill calculation](../cycle-01.md), [all fixed fills at three inputs](../cycle-02.md) and [the two-witness test at four inputs](../cycle-08.md) |
 | Can one change keep a completed table within budget? | [One-row changes at two and three gates](../cycle-10.md) and [the finite Lean check](../cycle-11.md) |
 | Which completions have small circuits? | [The census of safe fills](../cycle-26.md), [explicit circuits](../cycle-27.md) and [a specific exclusion](../cycle-29.md) |
