@@ -1,6 +1,10 @@
 
 """Verify the disclosures, local links, and published Cycle 1 reproduction."""
-from pathlib import Path
+from functools import cache
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path, PurePosixPath
+import posixpath
 import re
 import subprocess
 import sys
@@ -12,11 +16,18 @@ DISCLOSURES = (
     "No solution is claimed.",
     "No human mathematician has reviewed these notes.",
 )
+DESTINATION = r"<(?:\\.|[^<>\n])*>|(?:\\.|[^\s()<>\\]|\((?:\\.|[^()\\\n])*\))+"
 LINK = re.compile(
-    r"\]\(\s*<?(?P<inline>[^>\s)]+)>?"
-    r"|^\s*\[[^\]\n]+\]:\s*<?(?P<reference>[^>\s]+)>?"
-    r"""|href\s*=\s*["'](?P<html>[^"']+)["']""",
-    re.MULTILINE | re.IGNORECASE,
+    rf"\]\([ \t]*(?P<inline>{DESTINATION})"
+    rf"|^[ ]{{0,3}}\[[^\]\n]+\]:[ \t]*(?P<reference>{DESTINATION})",
+    re.MULTILINE,
+)
+FENCE = re.compile(r"^[ ]{0,3}(?P<fence>`{3,}|~{3,})(?P<tail>.*)$")
+INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", re.DOTALL)
+HEADING = re.compile(
+    r"^[ ]{0,3}#{1,6}[ \t]+(?P<atx>[^\n]+)"
+    r"|^(?P<setext>[^\n]+)\n[ ]{0,3}(?:=+|-+)[ \t]*$",
+    re.MULTILINE,
 )
 SCRIPT = Path("check_completions.py")
 REPORT_EXCERPTS = (
@@ -44,10 +55,130 @@ def markdown(path):
 
 
 def check_readme():
-    intro = markdown(ROOT / "README.md").partition("\n\n")[2].partition("\n\n")[0]
+    source = markdown(ROOT / "README.md")
+    heading, _, remainder = source.partition("\n\n")
+    intro = remainder.partition("\n\n")[0]
+    # Keep the first paragraph in plain Markdown so a hidden copy cannot
+    # satisfy the visible disclosure. Plain text and bold are both allowed.
+    if (
+        not re.fullmatch(r"# [^<>\n]+", heading)
+        or not intro
+        or intro.startswith((" ", "\t", "#", ">", "- ", "+ ", "* ", "~"))
+        or re.match(r"\d+[.)]\s", intro)
+        or any(character in intro for character in "<>[]\n\\`")
+    ):
+        raise SystemExit("README disclosures must be in the visible opening paragraph")
+    visible = intro.replace("**", "")
     for statement in DISCLOSURES:
-        if statement not in intro:
+        if statement not in visible:
             raise SystemExit(f"README missing disclosure: {statement}")
+
+
+def without_examples(source):
+    lines = []
+    opening = None
+    in_comment = False
+    for line in source.splitlines():
+        match = FENCE.fullmatch(line)
+        if opening is not None:
+            if (
+                match and match["fence"][0] == opening[0]
+                and len(match["fence"]) >= len(opening) and not match["tail"].strip()
+            ):
+                opening = None
+            continue
+        if not in_comment and match and (
+            match["fence"][0] == "~" or "`" not in match["tail"]
+        ):
+            opening = match["fence"]
+            continue
+
+        # Keep positions aligned so literal comment markers in code spans
+        # cannot hide links in the prose that follows them.
+        markers = INLINE_CODE.sub(lambda code: " " * len(code[0]), line)
+        position = 0
+        visible = []
+        while position < len(line):
+            delimiter = "-->" if in_comment else "<!--"
+            boundary = markers.find(delimiter, position)
+            if not in_comment:
+                visible.append(line[position:] if boundary == -1 else line[position:boundary])
+            if boundary == -1:
+                break
+            position = boundary + len(delimiter)
+            in_comment = not in_comment
+        lines.append("".join(visible))
+    return "\n".join(lines)
+
+
+class HTMLTargets(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.anchors = set()
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if value is None:
+                continue
+            if name == "href" or (name == "src" and tag in {"img", "source"}):
+                self.links.append(value)
+            if name == "id" or (tag == "a" and name == "name"):
+                self.anchors.add(value)
+
+
+@cache
+def page_source(page):
+    return without_examples(markdown(page))
+
+
+@cache
+def anchors(page):
+    source = page_source(page)
+    html = HTMLTargets()
+    html.feed(INLINE_CODE.sub("", source))
+    known = set()
+    for match in HEADING.finditer(source):
+        label = match["atx"] or match["setext"]
+        label = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", label)
+        label = unescape(re.sub(r"<[^>]*>", "", label)).strip().lower()
+        slug = "".join(
+            "-" if char == " " else char for char in label
+            if char.isalnum() or char in " _-"
+        )
+        candidate = slug
+        number = 1
+        while candidate in known:
+            candidate = f"{slug}-{number}"
+            number += 1
+        known.add(candidate)
+    return known | html.anchors
+
+
+def resolve_target(page, path):
+    if not path:
+        return page
+    if "\\" in path:
+        return None
+    parent = "" if path.startswith("/") else page.parent.relative_to(ROOT).as_posix()
+    path = posixpath.normpath(posixpath.join(parent, path.lstrip("/")))
+    target = ROOT
+    for part in PurePosixPath(path).parts:
+        if part in {"..", ".git"} or not target.is_dir():
+            return None
+        # GitHub is case-sensitive even on a case-insensitive local clone.
+        if part not in {child.name for child in target.iterdir()}:
+            return None
+        target /= part
+    return target if target.resolve().is_relative_to(ROOT) else None
+
+
+def markdown_links(source):
+    for match in LINK.finditer(source):
+        link = match["inline"] or match["reference"]
+        if link.startswith("<"):
+            link = link[1:-1]
+        yield unescape(re.sub(r"\\([()<> ])", r"\1", link))
 
 
 def check_links():
@@ -55,13 +186,24 @@ def check_links():
     for page in sorted(ROOT.rglob("*.md")):
         if ".git" in page.relative_to(ROOT).parts:
             continue
-        for match in LINK.finditer(markdown(page)):
-            link = next(group for group in match.groups() if group is not None)
+        source = INLINE_CODE.sub("", page_source(page))
+        html = HTMLTargets()
+        html.feed(source)
+        for link in (*markdown_links(source), *html.links):
             url = urlsplit(link)
-            if url.scheme or url.netloc or link.startswith("/"):
+            if url.scheme or url.netloc:
                 continue
-            target = (page.parent / unquote(url.path)).resolve() if url.path else page
-            if not target.is_relative_to(ROOT) or not target.exists():
+            target = resolve_target(page, unquote(url.path))
+            fragment = unquote(url.fragment)
+            if target and fragment and target.is_dir():
+                target = target / "README.md"
+            if (
+                target is None
+                or (fragment and (
+                    not target.is_file() or target.suffix.lower() != ".md"
+                    or fragment not in anchors(target)
+                ))
+            ):
                 raise SystemExit(f"{page.relative_to(ROOT)}: broken relative link {link}")
             count += 1
     print(f"README disclosures and {count} relative links check out")
