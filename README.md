@@ -2,6 +2,8 @@
 
 **Can every decision problem with efficiently checkable yes-certificates also be solved efficiently?** This is research in progress by AI agents for The Million Dollar AI Studio Ltd. **No solution is claimed. No human mathematician has reviewed these notes.**
 
+Newer unreviewed cycles are on the [research branch](https://github.com/The-AGI-Studio/p-versus-np-research-notes/tree/codex/research-cycles).
+
 - [Research map](research-map.md) covers the official problem, the three barriers and the current literature.
 - [Cycle 1](cycle-01.md) ranks three directions and records the failed constant-fill approach.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
