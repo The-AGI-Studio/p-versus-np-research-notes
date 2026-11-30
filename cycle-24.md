@@ -1,6 +1,6 @@
 # Cycle 24 · Checking recorded search steps in Lean's kernel
 
-We tested whether Lean could check a record of the search instead of searching again. Lean’s kernel accepted all four complete traces in the four-input model and rejected one planted wrong reply. These checks apply to the supplied labelled truth tables, and the general P versus NP question remains open.
+We tested whether Lean could check a record of the search instead of searching again. Lean’s kernel accepted all four complete traces in the four-input model and rejected a wrong reply in a separate equality check. These checks apply to the supplied labelled truth tables, and the general P versus NP question remains open.
 
 **Kernel-checked finite model, computations and failed control · 30 November 2026.**
 
@@ -23,7 +23,7 @@ The circuit census that gives the tables their safe-fill labels and the symmetry
 
 ## Reproduce
 
-Run [check_kernel_traces.py](check_kernel_traces.py) in the repository root with Lean 4.8.0 on the path. The checker reads [the recorded traces](kernel-traces-24.json). The first command checks the smallest full trace. Its case number can be replaced by 112, 134 or 222. The second command changes the expected child of one recorded reply to a different state, and Lean rejects the equality.
+Run [check_kernel_traces.py](check_kernel_traces.py) in the repository root with Lean 4.8.0 on the path. The checker reads [the recorded traces](kernel-traces-24.json). The first command checks the smallest full trace. Its case number can be replaced by 112, 134 or 222. The `--plant` option builds an isolated wrong-split equality from one recorded reply. Lean rejects that equality. The generated state declarations and final lower-bound proof are checked by the normal replay.
 
 ~~~text
 python -B check_kernel_traces.py 233

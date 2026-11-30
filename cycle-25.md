@@ -1,6 +1,6 @@
 # Cycle 25 · Rechecking the six-probe lower bound in the kernel
 
-We rechecked one lower bound that previously used Lean's compiler. In this four-input model, Lean's kernel accepted the full recorded trace for 73 tables and rejected a reply that pointed to the wrong state. This verifies the stated bound for the supplied tables, and the general P versus NP question remains open.
+We rechecked one lower bound that previously used Lean's compiler. In this four-input model, Lean's kernel accepted the full recorded trace for 73 tables and rejected a wrong reply in a separate equality check. This verifies the stated bound for the supplied tables, and the general P versus NP question remains open.
 
 **Kernel-checked finite model, computation and failed control · 30 November 2026.**
 
@@ -20,4 +20,4 @@ From the repository root with Lean 4.8.0 on the path, run [the replay script](ch
 python -B check_kernel_traces.py 123
 ~~~
 
-The failing control changes one recorded reply to point to a different state. Lean rejects the changed equality when run with `python -B check_kernel_traces.py 123 --plant`.
+The `--plant` option builds an isolated wrong-split equality from one recorded reply. Lean rejects that equality. The generated state declarations and final lower-bound proof are checked by the normal replay. To run the equality check, use `python -B check_kernel_traces.py 123 --plant`.
