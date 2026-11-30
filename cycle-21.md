@@ -4,7 +4,7 @@ We asked Lean to check the rules for filling three missing entries, and to check
 
 **Machine-checked finite model and failed attempt · 30 November 2026.**
 
-The lane reports that Lean 4.8.0 accepted the supplied policies and fixed lower-bound certificates. The Python counts reproduced independently. The independent reviewer replayed `ThreeMissingProbes.lean` unchanged with exit code 0. The replay reported thirteen declarations depending on `[propext, Quot.sound]` and one depending on `[propext]`. The reviewer’s separate false-variant replay is pending.
+The lane reports that Lean 4.8.0 accepted the supplied policies and fixed lower-bound certificates. The Python counts reproduced independently. The independent reviewer replayed `ThreeMissingProbes.lean` unchanged with exit code 0. The replay reported thirteen declarations depending on `[propext, Quot.sound]` and one depending on `[propext]`. The reviewer’s separate replay changed the first decision tree's leaf from fill 0 to fill 6. Lean rejected it with exit code 1.
 
 ## What Lean checks
 

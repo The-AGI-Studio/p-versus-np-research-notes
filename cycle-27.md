@@ -22,4 +22,4 @@ From the repository root with Lean 4.8.0 on the path, run [the replay script](ch
 python -B check_safe_fill_witnesses.py
 ~~~
 
-The pilot runs with `--first`. For the failing control, add `--plant` to the command. It substitutes the zero-output circuit for the first safe fill, and Lean rejects the check of the supplied case.
+The pilot runs with `--first`. For the failing control, run the same command with `--plant`. That flag selects the first table, substitutes the zero-output circuit for its first safe fill, and Lean rejects the resulting case.

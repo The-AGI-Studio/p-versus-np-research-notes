@@ -24,7 +24,7 @@
 - [Cycle 19](cycle-19.md) checks the four pairs of probe certificates in Lean.
 - [Cycle 20](cycle-20.md) compares fixed and adaptive probes with three missing rows.
 - [Cycle 21](cycle-21.md) checks the three-row policies and fixed lower bounds in Lean.
-  The independent replay exited 0 with 13 declarations on propext and Quot.sound and one on propext. The separate false-variant replay is pending.
+  The independent replay exited 0 with 13 declarations on propext and Quot.sound and one on propext. Lean rejected the separate false variant with exit code 1.
 - [Cycle 22](cycle-22.md) checks adaptive lower bounds using smaller sets of labelled tables.
   One verifier accepts six certificates and rejects a planted deletion in each.
 - [Cycle 23](cycle-23.md) checks the general verifier argument and two full lower bounds in Lean.

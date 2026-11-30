@@ -1,6 +1,6 @@
 # Cycle 26 · Checking the labels behind the six-probe bound
 
-We checked which ways of filling three missing entries can be computed with at most three gates. Two calculations agreed on all 584 labels in this four-input model and caught a planted wrong label. The result checks the inputs to an earlier finite lower bound, and the general P versus NP question remains open.
+We checked which ways of filling three missing entries can be computed with at most three gates. Two calculations agreed on all 584 recorded labels in this four-input model, and both rejected the planted wrong label in the eight-label pilot. The result checks the inputs to an earlier finite lower bound, and the general P versus NP question remains open.
 
 **Finite computation and failed control · 30 November 2026.**
 
