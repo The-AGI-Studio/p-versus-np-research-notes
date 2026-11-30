@@ -26,8 +26,8 @@
 - [Cycle 21](cycle-21.md) checks the three-row policies and fixed lower bounds in Lean.
 - [Cycle 22](cycle-22.md) checks adaptive lower bounds using smaller sets of labelled tables.
   One verifier accepts six certificates and rejects a planted deletion in each.
-- [Cycle 23](cycle-23.md) checks the general verifier argument and one full lower bound in Lean.
-  The other five full lower bounds remain exact computations from Cycle 22.
+- [Cycle 23](cycle-23.md) checks the general verifier argument and two full lower bounds in Lean.
+  The other four full lower bounds remain exact computations from Cycle 22.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
