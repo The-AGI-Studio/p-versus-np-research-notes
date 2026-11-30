@@ -45,6 +45,8 @@
   The census agrees on 6,877 reachable wire pairs and 3,000 output tables. Lean checks one state in the pilot.
 - [Cycle 31](cycle-31.md) checks all 442 unsafe labels against the shared inventory in Lean.
   The full circuit check uses Lean's compiler. The kernel checks that all 442 labels are absent from the supplied inventory.
+- [A four-variable truth table with no three-gate circuit](four-variable-three-gate-lower-bound.md) gives a pen-and-paper argument for the finite exclusion.
+  A three-gate circuit would give a split of the input variables. All seven splits fail a three-column test.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
