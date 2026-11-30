@@ -15,5 +15,5 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha }}
-      - name: Verify disclosures, links and computation
+      - name: Verify reviewed page digests and computation
         run: python -B .github/check_research_notes.py
