@@ -30,6 +30,8 @@
   Those two checks trust Lean's compiler as well as its kernel, so they are weaker evidence than kernel-only checks.
 - [Cycle 24](cycle-24.md) checks recorded search traces for the four remaining lower bounds.
   All four passed Lean's kernel check, including the largest trace of 15,242 states.
+- [Cycle 25](cycle-25.md) rechecks a compiler-backed six-probe lower bound in Lean's kernel.
+  The kernel accepted the 4,473 recorded states and rejected a planted wrong reply.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
