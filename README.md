@@ -41,6 +41,8 @@
   The full computation finds zero possible final gates, and an explicit two-gate control succeeds.
 - [Cycle 29](cycle-29.md) checks the first unsafe fill across the full three-gate model in Lean.
   The kernel checks all 70 first-gate outputs and rejects excluding the two-gate control.
+- [Cycle 30](cycle-30.md) builds a shared inventory of circuits with at most three gates.
+  The census agrees on 6,877 reachable wire pairs and 3,000 output tables. Lean checks one state in the pilot.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
