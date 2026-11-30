@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "When citing a mathematical statement or calculation, include the exact Git revision and its section or declaration."
+title: "P versus NP research notes"
+type: software
+authors:
+  - name: "The Million Dollar AI Studio Ltd."
+repository-code: "https://github.com/The-AGI-Studio/p-versus-np-research-notes"
+license: MIT
