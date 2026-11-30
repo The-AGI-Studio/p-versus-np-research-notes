@@ -22,6 +22,7 @@
 - [Cycle 17](cycle-17.md) checks the adaptive decision tree in Lean.
 - [Cycle 18](cycle-18.md) compares fixed and adaptive probes with two missing rows.
 - [Cycle 19](cycle-19.md) checks the four pairs of probe certificates in Lean.
+- [Cycle 20](cycle-20.md) compares fixed and adaptive probes with three missing rows.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
