@@ -10,6 +10,7 @@
 - [Cycle 5](cycle-05.md) tests whether checking only some clauses can certify a succinct witness.
 - [Cycle 6](cycle-06.md) finds a violated clause by inspecting a small witness circuit.
 - [Cycle 7](cycle-07.md) records the Lean check for the three-input fixed-fill result.
+- [Cycle 8](cycle-08.md) tests the two-witness strategy at four inputs.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
