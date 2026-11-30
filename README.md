@@ -32,6 +32,8 @@
   All four passed Lean's kernel check, including the largest trace of 15,242 states.
 - [Cycle 25](cycle-25.md) rechecks a compiler-backed six-probe lower bound in Lean's kernel.
   The kernel accepted the 4,473 recorded states and rejected a planted wrong reply.
+- [Cycle 26](cycle-26.md) checks every safe-fill label behind the six-probe bound.
+  Two circuit enumerations agree on 142 safe fills and 442 unsafe fills across 73 tables.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
