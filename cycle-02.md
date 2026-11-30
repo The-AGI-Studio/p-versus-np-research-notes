@@ -6,7 +6,7 @@
 
 ## Method
 
-We use three inputs, eight rows in lexicographic input order, one output, free input and constant wires and the full fan-in-two basis $`B_2`$. A partial table is YES when a completion has at most one gate. The completed table is NO when it has no circuit with at most two gates. Tables with a minimum of two gates are outside the YES and NO promises.
+We use three inputs, eight rows in lexicographic input order, one output, free input and constant wires and the full fan-in-two basis $`B_2`$. For a partial table, YES means some completion has a circuit with at most one gate. A fixed fill gives a complete table. That table is NO if no circuit with at most two gates computes it. A complete table whose minimum is exactly two gates lies in the promise gap.
 
 Two implementations independently enumerate the circuits. For the fill check, the first implementation projects each small completion onto every specified-row mask, deduplicates these projections and fills with bit operations. The second enumerates all $`3^8=6561`$ strings over $`\{0,1,?\}`$, tests specified rows directly and fills the strings row by row. The resulting counts and first witnesses match for every pattern.
 
