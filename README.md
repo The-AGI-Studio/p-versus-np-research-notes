@@ -47,6 +47,8 @@
   The full circuit check uses Lean's compiler. The kernel checks that all 442 labels are absent from the supplied inventory.
 - [A four-variable truth table with no three-gate circuit](four-variable-three-gate-lower-bound.md) gives a pen-and-paper argument for the finite exclusion.
   A three-gate circuit would give a split of the input variables. All seven splits fail a three-column test.
+- [Cycle 33](cycle-33.md) measures kernel-only checks on parts of the shared inventory.
+  Lean rejected missing entries in both affected groups. The full attempts reached their time or memory limits.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
