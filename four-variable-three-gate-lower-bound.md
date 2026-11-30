@@ -6,7 +6,7 @@ We ask whether three binary logic gates can compute one particular function of f
 
 ## Introduction
 
-P versus NP asks whether every decision problem with efficiently checkable certificates also has a polynomial-time algorithm. Stephen Cook's official description explains why a superpolynomial circuit lower bound for an NP-complete problem would settle the question. Here the input length is four and the bound is three gates. The point of the example is to make the obstruction visible directly in sixteen entries. [Cook, §§1 and 4][cook] · [Clay Mathematics Institute, problem status][clay]
+P versus NP asks whether every decision problem with efficiently checkable certificates also has a polynomial-time algorithm. Stephen Cook's official description explains why a superpolynomial circuit lower bound for an NP-complete problem would settle the question. Here the input length is four and the bound is three gates. The point of the example is to make the obstruction visible directly in sixteen entries. [Cook, §1][cook] · [Cook, §3][cook-circuits] · [Clay Mathematics Institute, problem status][clay]
 
 **1. Definition (circuit model).** A circuit starts with four input wires, $`x_1,x_2,x_3,x_4`$, and constant wires 0 and 1. Each gate takes two already available wires, possibly the same wire twice, and applies any function of two bits. The output is any available wire. An input is *essential* for a function if changing that input alone changes the function somewhere. A binary formula is *read-once* if each variable occurs in at most one leaf.
 
@@ -48,11 +48,11 @@ Every split has three distinct columns, in contradiction to Lemma 4. □
 
 ## What remains
 
-**8. Open question.** Does P equal NP? A result at one input length cannot determine how circuit sizes grow. The circuit-lower-bound route described by Cook would need a growing family for a specific NP-complete problem, with no polynomial size bound. The counting step in Lemma 3 forces a tree only at the minimum gate budget for combining all the essential inputs. Above that budget a circuit may share intermediate wires, and the root need not divide the original inputs into disjoint sets. [Cook, §4, circuit lower bounds][cook-circuits]
+**8. Open question.** Does P equal NP? A result at one input length cannot determine how circuit sizes grow. The circuit-lower-bound route described by Cook would need a growing family for a specific NP-complete problem, with no polynomial size bound. The counting step in Lemma 3 forces a tree only at the minimum gate budget for combining all the essential inputs. Above that budget a circuit may share intermediate wires, and the root need not divide the original inputs into disjoint sets. [Cook, §3, circuit lower bounds][cook-circuits]
 
 ## References
 
-- Stephen Cook, *The P Versus NP Problem*, official problem description. [§1, problem statement][cook] · [§4, circuit approach][cook-circuits]
+- Stephen Cook, *The P Versus NP Problem*, official problem description. [§1, problem statement][cook] · [§3, circuit approach][cook-circuits]
 - Clay Mathematics Institute, *P vs NP*. [Current prize status][clay]
 
 ## Appendix · How the computations were checked
