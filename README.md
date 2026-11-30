@@ -27,7 +27,7 @@
 - [Cycle 22](cycle-22.md) checks adaptive lower bounds using smaller sets of labelled tables.
   One verifier accepts six certificates and rejects a planted deletion in each.
 - [Cycle 23](cycle-23.md) checks the general verifier argument and two full lower bounds in Lean.
-  The other four full lower bounds remain exact computations from Cycle 22.
+  Those two checks trust Lean's compiler as well as its kernel, so they are weaker evidence than kernel-only checks.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 

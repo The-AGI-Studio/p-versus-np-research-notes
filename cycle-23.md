@@ -27,6 +27,6 @@ Run this from the repository root with Lean 4.8.0.
 lean AdaptiveObstructions.lean
 ~~~
 
-The file prints `[propext, Quot.sound]` for `rejectsWithinBudget` and `rulesOutSupersets`, `[propext, Quot.sound, Classical.choice]` for `cachedBlocksCorrect`, and `[propext, Quot.sound, Classical.choice, Lean.ofReduceBool]` for `d123LowerBound`, `d224LowerBound` and `firstDeletionRejected`. The concrete replays use Lean's `native_decide`, so their audit includes the compiler-backed axiom `Lean.ofReduceBool`. The source declares no axioms.
+The file prints `[propext, Quot.sound]` for `rejectsWithinBudget` and `rulesOutSupersets`, `[propext, Quot.sound, Classical.choice]` for `cachedBlocksCorrect`, and `[propext, Quot.sound, Classical.choice, Lean.ofReduceBool]` for `d123LowerBound`, `d224LowerBound` and `firstDeletionRejected`. The two concrete lower bounds trust Lean's compiler as well as its kernel because `native_decide` runs compiled code. This extra dependency appears as `Lean.ofReduceBool` and makes these results weaker evidence than kernel-only checks. The source declares no axioms.
 
 The negative control removes the first table from the certificate for distances 2, 3, 3. Lean verifies that the checker then returns false. In a scratch copy, change the right-hand side of `firstDeletionRejected` from `false` to `true` and rerun the command. Lean rejects that variant.
