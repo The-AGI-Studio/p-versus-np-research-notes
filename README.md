@@ -6,6 +6,7 @@
 - [Cycle 1](cycle-01.md) ranks three directions and records the failed constant-fill approach.
 - [Cycle 2](cycle-02.md) checks every fixed three-input fill pattern and publishes a counterexample for each.
 - [Cycle 3](cycle-03.md) traces the SAT oracle calls and tests a shortcut for choosing witness bits.
+- [Cycle 4](cycle-04.md) checks a short certificate for one coherent satisfying assignment.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
