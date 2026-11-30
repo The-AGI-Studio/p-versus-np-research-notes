@@ -1,8 +1,10 @@
 # Cycle 21 · Checking the three-row probe results in Lean
 
-We asked Lean to check the rules for filling three missing entries, and to check why fewer fixed probes cannot work. For the six arrangements in this four-input model, Lean accepted all twelve supplied rules and the table-pair certificates that rule out smaller fixed probe sets. These are finite results for the supplied tables, and the general P versus NP question remains open.
+We asked Lean to check the rules for filling three missing entries, and to check why fewer fixed probes cannot work. The lane's run accepted all twelve supplied rules and the table-pair certificates for the six arrangements in this four-input model. These are finite results for the supplied tables, and the general P versus NP question remains open.
 
 **Machine-checked finite model and failed attempt · 30 November 2026.**
+
+The lane reports that Lean 4.8.0 accepted the supplied policies and fixed lower-bound certificates. The Python counts reproduced independently. The independent full-file Lean replay is pending.
 
 ## What Lean checks
 
