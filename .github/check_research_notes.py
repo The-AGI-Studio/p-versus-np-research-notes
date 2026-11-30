@@ -1,6 +1,6 @@
-# This check proves the released pages are byte for byte the reviewed ones and
-# the computation still prints the saved output. It does not judge whether the
-# prose describes the computation, which is the reviewer's reading.
+# Checks the SHA-256 digest of each listed Markdown page and compares the full Cycle 1 stdout.
+# The script must exit successfully with empty stderr.
+# The reviewer checks page coverage and judges the prose.
 from hashlib import sha256
 from pathlib import Path
 import subprocess
@@ -43,9 +43,9 @@ def check_scripts():
     run = subprocess.run(
         [sys.executable, "-B", str(SCRIPT)], cwd=ROOT, capture_output=True, text=True, timeout=60
     )
-    if run.returncode != 0 or run.stdout != CYCLE_ONE_OUTPUT:
+    if run.returncode != 0 or run.stdout != CYCLE_ONE_OUTPUT or run.stderr:
         raise SystemExit(f"Cycle 1 output differs (exit {run.returncode}):\n{run.stdout}{run.stderr}")
-    print("Script inventory and complete Cycle 1 output match")
+    print("Python script inventory and complete Cycle 1 stdout match. Stderr is empty.")
 
 
 if __name__ == "__main__":
