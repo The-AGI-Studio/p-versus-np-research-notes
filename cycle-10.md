@@ -20,7 +20,7 @@ The bitwise implementation enumerates circuit histories and retains both earlier
 
 ## Smallest change that stays within budget
 
-Order cases by the input row and then by the original truth table in lexicographic order, with zero before one. The first case changes the all-zero table at input `0000` to `1000000000000000`. The result is a point indicator. It uses exactly three gates in the checked tables and has the explicit circuit $`\neg(a\lor b)\land\neg(c\lor d)`$. This is the smallest counterexample to extending Cycle 8's claim that every one-row change exceeds the larger budget.
+Order cases by the input row and then by the original truth table in lexicographic order, with zero before one. The first case changes the all-zero table at input `0000` to `1000000000000000`. The result is a point indicator. It uses exactly three gates in the checked tables and has the explicit circuit $`\neg(a\lor b)\land\neg(c\lor d)`$. Cycle 8 found that every one-row change of a completion with at most one gate requires more than two gates. This point indicator is the first counterexample in the stated ordering to the stronger claim that every one-row change of a completion with at most two gates requires more than three gates.
 
 ## Why fixed fills still fail here
 
