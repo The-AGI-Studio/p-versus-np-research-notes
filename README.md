@@ -17,6 +17,7 @@
 - [Cycle 12](cycle-12.md) tests whether reading one row can rescue a fill rule.
 - [Cycle 13](cycle-13.md) records the Lean check for one-row rules.
 - [Cycle 14](cycle-14.md) finds the smallest fixed set of rows that suffices.
+- [Cycle 15](cycle-15.md) records the Lean check for the minimum number of fixed rows.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
