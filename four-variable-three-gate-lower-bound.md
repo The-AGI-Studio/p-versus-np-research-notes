@@ -18,6 +18,8 @@ P versus NP asks whether every decision problem with efficiently checkable certi
 
 *Proof.* Retain the output wire and all its ancestors. Write $`k`$ for the number of surviving gates. The underlying undirected graph is connected, contains at least $`k+4`$ vertices, and has at most $`2k`$ distinct edges. The vertex count includes all four variable wires, since an input with no path to the output cannot affect it. A connected graph on at least $`k+4`$ vertices needs at least $`k+3`$ edges. Thus $`2k\geq k+3`$, and since $`k\leq 3`$ we have $`k=3`$. The graph has exactly seven vertices and six edges. It is a tree whose only sources are the four variable wires, with two distinct predecessors at each gate. Since every vertex has a directed path to the output, each non-root vertex sends a wire only along its unique path to the root. Each variable therefore occurs in just one leaf. □
 
+The following necessary condition is the two-column criterion from Ashenhurst’s simple disjoint-decomposition theorem. We apply it to the displayed truth table. [Theorem 3.1, PDF p. 3][ashenhurst]
+
 **4. Lemma (a test for a split of the inputs).** Let $`A\mid B`$ partition the inputs into two nonempty sets. Make a table with one row per assignment $`a`$ on $`A`$ and one column per assignment $`b`$ on $`B`$, containing $`f(a,b)`$. If the two sets feed their own single bits to the last gate, there are at most two distinct columns.
 
 *Proof.* In this situation the function has the form $`f(a,b)=h(u(a),v(b))`$ with $`u`$ and $`v`$ Boolean-valued. Fixing $`b`$ gives the column $`a\mapsto h(u(a),v(b))`$. There are only two possible values of $`v(b)`$, so there are at most two such columns. □
@@ -40,6 +42,8 @@ The table below covers all four singleton splits and all three two-by-two splits
 
 Every split has three distinct columns, in contradiction to Lemma 4. □
 
+The lower bound is a routine consequence of Ashenhurst’s criterion once the gate count forces a split. [Theorem 3.1, PDF p. 3][ashenhurst]
+
 ## Two examples
 
 **6. Example (a split that works).** Let $`g=x_1\oplus (x_2\land(x_3\oplus x_4))`$, where $`\oplus`$ is exclusive OR. This has a three-gate formula. For the split $`1\mid234`$, each column is `01` or `10` according to the value of the right subtree. Both columns occur, so the bound in Lemma 4 is attained.
@@ -55,6 +59,12 @@ Every split has three distinct columns, in contradiction to Lemma 4. □
 - Stephen Cook, *The P Versus NP Problem*, official problem description. [§1, problem statement][cook] · [§3, circuit approach][cook-circuits]
 - Clay Mathematics Institute, *P vs NP*. [Current prize status][clay]
 
+- Murgai, Brayton and Sangiovanni-Vincentelli, *Optimum Functional Decomposition Using Encoding* (1994). [Theorem 3.1 (Ashenhurst), PDF p. 3][ashenhurst]
+
+## Corrections
+
+When reporting a possible error, give the link to this exact edition, the numbered statement or table row, and the expected and observed values. [Report an error][issues]
+
 ## Appendix · How the computations were checked
 
 **9. Computation (the displayed table).** The input is the four-variable word `0xa01c`, with bit number equal to the input interpreted as a binary integer and bit 0 least significant. The output is four essential-variable witnesses and seven splits with three distinct columns each. [The Python check](check_four_variable_gate_bound.py) checks those exact entries against the word and also checks that the three-gate function from Example 6 has only two columns at its displayed split. The option `--three-gate-example` feeds that function to the same obstruction check. It fails on the two-column split.
@@ -64,8 +74,10 @@ python -B check_four_variable_gate_bound.py
 python -B check_four_variable_gate_bound.py --three-gate-example
 ~~~
 
-**10. Computation (separate Lean verification of Proposition 5).** Lean previously accepted the same exclusion, `firstUnsafeFill`, by enumerating possible gate outputs in the padded straight-line circuit model. The two models agree because unused gates can be appended and the selected output wire kept. That enumeration checks the finite claim by a different argument from Lemmas 3 and 4. [Lean source](ThreeGateExclusion.lean) · [Replay and axiom list](cycle-29.md)
+**10. Computation (separate Lean verification of Proposition 5).** Lean previously accepted the same exclusion, `firstUnsafeFill`, by enumerating possible gate outputs in the padded straight-line circuit model. The replay driver generates the declaration [`firstUnsafeFill : ¬ HasCircuit 40988`](https://github.com/The-AGI-Studio/p-versus-np-research-notes/blob/864b9d00fa0da61466babd2d6dbed05589ef27e8/check_three_gate_exclusion.py#L124) for the target word. [`ThreeGateExclusion.lean`](https://github.com/The-AGI-Studio/p-versus-np-research-notes/blob/864b9d00fa0da61466babd2d6dbed05589ef27e8/ThreeGateExclusion.lean#L158) defines the finite circuit model it uses. The two models agree because unused gates can be appended and the selected output wire kept. That enumeration checks the finite claim by a different argument from Lemmas 3 and 4. [Lean source](ThreeGateExclusion.lean) · [Replay and axiom list](cycle-29.md)
 
 [cook]: https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf#page=2
 [cook-circuits]: https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf#page=8
 [clay]: https://www.claymath.org/millennium/p-vs-np/
+[ashenhurst]: https://www.cecs.uci.edu/~papers/compendium94-03/papers/1994/dac94/pdffiles/26_1.pdf#page=3
+[issues]: https://github.com/The-AGI-Studio/p-versus-np-research-notes/issues

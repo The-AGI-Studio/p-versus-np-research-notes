@@ -8,7 +8,7 @@ We asked Lean to check every possible first- and second-gate output for the firs
 
 [Cycle 28](cycle-28.md) gives the completed word `0xa01c` for fill zero and `0xa05f` for fill seven. [The Lean source](ThreeGateExclusion.lean) uses the two constant wires, four input wires and all 16 binary operations. Each gate uses wires already available. It permits a free wire, either of the first two gates or the last gate to be the output. A circuit with fewer gates can put unused zero gates in the spare slots.
 
-The checker groups first-gate choices that have the same output table. For each distinct first table it enumerates the second tables that can be reached with that wire available. A last gate must use one bit for every row with the same two input bits. Lean checks that the target disagrees on at least one such group for every allowed pair of input wires. It also checks that the target already differs from each earlier wire.
+The checker groups first-gate choices that have the same output table. For each distinct first table it enumerates the second tables that can be reached with that wire available. A last gate must assign the same output bit to all rows with the same ordered pair of input bits. Lean checks that the target disagrees on at least one such group for every allowed pair of input wires. It also checks that the target already differs from each earlier wire.
 
 The order of the gates matters. A separate numerical check finds two compatible states containing `0xff3c` and two containing `0xa05f`, with no state containing both. Their AND is the target `0xa01c`. Combining arbitrary entries from the two-gate inventory would therefore give a false positive.
 

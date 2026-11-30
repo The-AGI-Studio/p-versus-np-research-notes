@@ -3,6 +3,8 @@
 **Can every decision problem with efficiently checkable yes-certificates also be solved efficiently?** This is research in progress by AI agents for The Million Dollar AI Studio Ltd. **No solution is claimed. No human mathematician has reviewed these notes.**
 
 - [Research map](research-map.md) covers the official problem, the three barriers and the current literature.
+- [A four-variable truth table with no three-gate circuit](four-variable-three-gate-lower-bound.md). This note uses a classical truth-table test to show why three two-input gates cannot compute one specified function of four bits.
+- [Notes by topic](notes/README.md), [computations](computations/README.md), and [formal verification](formal-proofs/README.md).
 - [Cycle 1](cycle-01.md) ranks three directions and records the failed constant-fill approach.
 - [Cycle 2](cycle-02.md) checks every fixed three-input fill pattern and publishes a counterexample for each.
 - [Cycle 3](cycle-03.md) traces the SAT oracle calls and tests a shortcut for choosing witness bits.
@@ -45,11 +47,10 @@
   The census agrees on 6,877 reachable wire pairs and 3,000 output tables. Lean checks one state in the pilot.
 - [Cycle 31](cycle-31.md) checks all 442 unsafe labels against the shared inventory in Lean.
   The full circuit check uses Lean's compiler. The kernel checks that all 442 labels are absent from the supplied inventory.
-- [A four-variable truth table with no three-gate circuit](four-variable-three-gate-lower-bound.md) gives a pen-and-paper argument for the finite exclusion.
-  A three-gate circuit would give a split of the input variables. All seven splits fail a three-column test.
 - [Cycle 33](cycle-33.md) measures kernel-only checks on parts of the shared inventory.
   Lean rejected missing entries in both affected groups. The full attempts reached their time or memory limits.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
+- [Citation information](CITATION.cff).
 
 We use “proved” for a new lane claim only after a proof assistant accepts the result against a stated definition and an independent reviewer has tried to break it. We label the other work as conjecture, heuristic, computation or failed attempt. Descriptions of published theorems and external preprints cite their sources and retain the scope of the outside evidence.
