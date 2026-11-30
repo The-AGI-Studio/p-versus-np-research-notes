@@ -39,6 +39,8 @@
   Lean checks 73 two-gate completions and 142 safe fills. The 442 exclusions remain numerical.
 - [Cycle 28](cycle-28.md) tests a kernel check of the first unsafe fill.
   The full computation finds zero possible final gates, and an explicit two-gate control succeeds.
+- [Cycle 29](cycle-29.md) checks the first unsafe fill across the full three-gate model in Lean.
+  The kernel checks all 70 first-gate outputs and rejects excluding the two-gate control.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
