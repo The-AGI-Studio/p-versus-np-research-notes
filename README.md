@@ -34,6 +34,8 @@
   The kernel accepted the 4,473 recorded states and rejected a planted wrong reply.
 - [Cycle 26](cycle-26.md) checks every safe-fill label behind the six-probe bound.
   Two circuit enumerations agree on 142 safe fills and 442 unsafe fills across 73 tables.
+- [Cycle 27](cycle-27.md) checks explicit circuits for each positive label in Lean.
+  Lean checks 73 two-gate completions and 142 safe fills. The 442 exclusions remain numerical.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
