@@ -1,6 +1,6 @@
 # Cycle 24 · Checking recorded search steps in Lean's kernel
 
-We tested whether Lean could check a record of the search instead of searching again. In this four-input model, Lean's kernel accepted 4 of the four complete traces, and it rejected a planted wrong reply. These checks concern the supplied truth tables, and the general P versus NP question remains open.
+We tested whether Lean could check a record of the search instead of searching again. Lean’s kernel accepted all four complete traces in the four-input model and rejected one planted wrong reply. These checks apply to the supplied labelled truth tables, and the general P versus NP question remains open.
 
 **Kernel-checked finite model, computations and failed control · 30 November 2026.**
 
