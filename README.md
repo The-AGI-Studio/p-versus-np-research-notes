@@ -12,6 +12,7 @@
 - [Cycle 7](cycle-07.md) records the Lean check for the three-input fixed-fill result.
 - [Cycle 8](cycle-08.md) tests the two-witness strategy at four inputs.
 - [Cycle 9](cycle-09.md) records the Lean check for the four-input result.
+- [Cycle 10](cycle-10.md) tests which one-row changes exceed the three-gate budget.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 
