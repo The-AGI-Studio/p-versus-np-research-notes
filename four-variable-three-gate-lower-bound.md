@@ -2,7 +2,7 @@
 
 We ask whether three binary logic gates can compute one particular function of four bits. In this model, a three-gate circuit depending on four variables would have to split the inputs into two groups, and the truth table rules out every such split. The argument gives a lower bound for a single truth table, while the general P versus NP question remains open.
 
-*Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.*
+*Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.* An independent AI referee checked the written argument and all 21 displayed columns by hand. [Edition checked by the referee][referee-edition]
 
 ## Introduction
 
@@ -23,6 +23,8 @@ The following necessary condition is the two-column criterion from Ashenhurst’
 **4. Lemma (a test for a split of the inputs).** Let $`A\mid B`$ partition the inputs into two nonempty sets. Make a table with one row per assignment $`a`$ on $`A`$ and one column per assignment $`b`$ on $`B`$, containing $`f(a,b)`$. If the two sets feed their own single bits to the last gate, there are at most two distinct columns.
 
 *Proof.* In this situation the function has the form $`f(a,b)=h(u(a),v(b))`$ with $`u`$ and $`v`$ Boolean-valued. Fixing $`b`$ gives the column $`a\mapsto h(u(a),v(b))`$. There are only two possible values of $`v(b)`$, so there are at most two such columns. □
+
+The column bound is the necessary direction of Ashenhurst’s disjoint-decomposition criterion. Interchanging the two input sets gives the same bound for distinct rows, so either orientation of each split can be used below.
 
 **5. Proposition (finite circuit lower bound).** Every circuit in Definition 1 that computes the function of Definition 2 uses at least four gates.
 
@@ -81,3 +83,4 @@ python -B check_four_variable_gate_bound.py --three-gate-example
 [clay]: https://www.claymath.org/millennium/p-vs-np/
 [ashenhurst]: https://www.cecs.uci.edu/~papers/compendium94-03/papers/1994/dac94/pdffiles/26_1.pdf#page=3
 [issues]: https://github.com/The-AGI-Studio/p-versus-np-research-notes/issues
+[referee-edition]: https://github.com/The-AGI-Studio/p-versus-np-research-notes/blob/78979de47d1e928eda33abde1267d84e85412cb4/four-variable-three-gate-lower-bound.md

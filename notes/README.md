@@ -4,7 +4,7 @@ P versus NP asks whether every decision problem with efficiently verifiable yes-
 
 ## Boolean circuits and truth-table completion
 
-This note uses a classical truth-table test to show why three two-input gates cannot compute one specified function of four bits. [Start with the four-variable truth table](../four-variable-three-gate-lower-bound.md). Ashenhurst’s two-column criterion supplies the obstruction for a split into two groups. The result is at one input length and one gate budget.
+This note uses a classical truth-table test to show why three two-input gates cannot compute one specified function of four bits. [Start with the four-variable truth table](../four-variable-three-gate-lower-bound.md). Ashenhurst’s two-column criterion supplies the obstruction for a split into two groups. The result is at one input length and one gate budget. An independent AI referee checked the written argument and all 21 displayed columns by hand. No human mathematician has reviewed it.
 
 | Question | What to read |
 | --- | --- |
