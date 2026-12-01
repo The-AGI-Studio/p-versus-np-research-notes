@@ -99,6 +99,33 @@ def outputs_with_zero(pair):
     return outputs
 
 
+def pair_declaration(batch, images, i):
+    pair = batch[i]
+    marks = " ".join(f"wordMarked{word}" for word in images[i])
+    return (f"theorem checkedImage{i} : pairMarked suppliedWords {pair} = true :=\n"
+            f"  pairWithZero {pair[1]} {marks}")
+
+
+def assemble_slice(batch, start, stop, lines, saved=None):
+    if saved is not None and (start, stop) in saved:
+        return saved[start, stop]
+    if stop - start == 1:
+        return f"PairTree.leaf {batch[start]}", f"checkedImage{start}"
+    middle = (start + stop) // 2
+    left, left_proof = assemble_slice(batch, start, middle, lines, saved)
+    right, right_proof = assemble_slice(batch, middle, stop, lines, saved)
+    pivot = batch[middle]
+    label = f"{start}To{stop}"
+    node, proof = f"imageTree{label}", f"imageChecked{label}"
+    lines.append(f"def {node} : PairTree := PairTree.split {pivot} ({left}) ({right})")
+    lines.append(f"theorem {proof} : {node}.all (pairMarked suppliedWords) = true := by\n"
+                 f"  change (PairTree.split {pivot} ({left}) ({right})).all (pairMarked suppliedWords) = true\n"
+                 f"  exact joinSharedImage {pivot} ({left}) ({right}) {left_proof} {right_proof}")
+    if saved is not None:
+        saved[start, stop] = node, proof
+    return node, proof
+
+
 def proof_source(data, plant=False, affected_shard=False):
     batch = data["pairs"][:BATCH_SIZE]
     images = [outputs_with_zero(pair) for pair in batch]
@@ -119,27 +146,9 @@ def proof_source(data, plant=False, affected_shard=False):
         lines.append(f"theorem wordMarked{word} : marked suppliedWords {word} = true := by rfl")
 
     for i in range(start, stop):
-        pair = batch[i]
-        marks = " ".join(f"wordMarked{word}" for word in images[i])
-        lines.append(f"theorem checkedImage{i} : pairMarked suppliedWords {pair} = true :=\n"
-                     f"  pairWithZero {pair[1]} {marks}")
+        lines.append(pair_declaration(batch, images, i))
 
-    def join(left_index, right_index):
-        if right_index - left_index == 1:
-            return f"PairTree.leaf {batch[left_index]}", f"checkedImage{left_index}"
-        middle = (left_index + right_index) // 2
-        left, left_proof = join(left_index, middle)
-        right, right_proof = join(middle, right_index)
-        pivot = batch[middle]
-        label = f"{left_index}To{right_index}"
-        node, proof = f"imageTree{label}", f"imageChecked{label}"
-        lines.append(f"def {node} : PairTree := PairTree.split {pivot} ({left}) ({right})")
-        lines.append(f"theorem {proof} : {node}.all (pairMarked suppliedWords) = true := by\n"
-                     f"  change (PairTree.split {pivot} ({left}) ({right})).all (pairMarked suppliedWords) = true\n"
-                     f"  exact joinSharedImage {pivot} ({left}) ({right}) {left_proof} {right_proof}")
-        return node, proof
-
-    node, proof = join(start, stop)
+    node, proof = assemble_slice(batch, start, stop, lines)
     lines.append(f"theorem batchImage : {node}.all (pairMarked suppliedWords) = true := {proof}")
     lines.extend(("#print axioms batchImage", f"#print axioms wordMarked{BATCH_MISSING_WORD}",
                   "end SharedCircuitInventory", ""))

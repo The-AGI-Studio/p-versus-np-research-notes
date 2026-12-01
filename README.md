@@ -57,6 +57,8 @@
   Lean accepts the four-pair group and rejects its missing word. The full 128-pair replay reaches its time limit.
 - [The read-once circuit threshold](notes/read-once-circuit-threshold.md) gives a test for attaining the fewest possible gates.
   The census finds 62,440 four-input tables and 4,294,585,088 five-input tables above that threshold.
+- [Cycle 38](cycle-38.md) times separate word and proof-assembly checks at 16, 32 and 64 pairs.
+  Lean accepts all 64 pairs in about three minutes by reusing page lookups. Direct lookup reaches the time limit.
 - [Outside sources](sources.md) records who reported each external result, when, and what kind of evidence the link provides.
 - [Reproduce the computation](check_completions.py) with Python 3. No third-party packages are required.
 - [Citation information](CITATION.cff).
